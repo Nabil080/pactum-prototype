@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://dut3y0ypraodk"]
+[gd_scene load_steps=4 format=3 uid="uid://dut3y0ypraodk"]
 
 [ext_resource type="Script" uid="uid://qjwnb1xskmyy" path="res://core/root.gd" id="1_8uwbq"]
 [ext_resource type="PackedScene" uid="uid://bl15qhc8nc0lr" path="res://characters/player/player.tscn" id="1_sfjkh"]
+[ext_resource type="PackedScene" uid="uid://c85oj07xudcsv" path="res://characters/enemies/lost soul/lost_soul.tscn" id="3_xgk6v"]
 
 [node name="Root" type="Node2D"]
 script = ExtResource("1_8uwbq")
@@ -10,5 +11,20 @@ script = ExtResource("1_8uwbq")
 position = Vector2(92, 65)
 
 [node name="Enemies" type="Node2D" parent="."]
+
+[node name="LostSoul" parent="Enemies" instance=ExtResource("3_xgk6v")]
+position = Vector2(-9, 2)
+
+[node name="LostSoul2" parent="Enemies" instance=ExtResource("3_xgk6v")]
+position = Vector2(171, 1)
+
+[node name="LostSoul3" parent="Enemies" instance=ExtResource("3_xgk6v")]
+position = Vector2(205, 96)
+
+[node name="LostSoul4" parent="Enemies" instance=ExtResource("3_xgk6v")]
+position = Vector2(75, 125)
+
+[node name="LostSoul5" parent="Enemies" instance=ExtResource("3_xgk6v")]
+position = Vector2(-37, 92)
 
 [node name="UI" type="CanvasLayer" parent="."]

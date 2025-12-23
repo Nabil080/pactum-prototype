@@ -15,6 +15,10 @@ run/main_scene="uid://dut3y0ypraodk"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Globals="*res://autoloads/globals.gd"
+
 [display]
 
 window/size/viewport_width=320
@@ -33,6 +37,7 @@ movie_writer/movie_file="C:/Users/belli/Documents/godot-projects/pactum/clips/cl
 
 folder_colors={
 "res://assets/": "yellow",
+"res://autoloads/": "gray",
 "res://characters/": "orange",
 "res://core/": "red"
 }
@@ -85,6 +90,12 @@ restart={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":82,"key_label":0,"unicode":114,"location":0,"echo":false,"script":null)
 ]
 }
+
+[layer_names]
+
+2d_render/layer_1="World"
+2d_render/layer_2="Player"
+2d_render/layer_3="Enemy"
 
 [physics]
 

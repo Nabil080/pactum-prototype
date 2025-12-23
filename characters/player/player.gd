@@ -1,9 +1,12 @@
+class_name Player
 extends CharacterBody2D
 
 const BULLET_SCENE := preload("res://characters/player/bullet.tscn")
 
 const SPEED = 50.0
 
+func _ready() -> void:
+	Globals.player = self
 
 func _physics_process(_delta: float) -> void:
 	# Movements

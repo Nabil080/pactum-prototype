@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://c85oj07xudcsv"]
+
+[ext_resource type="Texture2D" uid="uid://c65lsjbaq5nes" path="res://assets/main.png" id="1_o0fsi"]
+[ext_resource type="Script" uid="uid://bmo3xx024st4p" path="res://characters/enemies/lost soul/lost_soul.gd" id="1_wvspq"]
+
+[node name="LostSoul" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_wvspq")
+
+[node name="Visuals" type="Node2D" parent="."]
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals"]
+texture = ExtResource("1_o0fsi")
+region_enabled = true
+region_rect = Rect2(0, 1, 14, 14)
