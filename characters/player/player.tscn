@@ -17,4 +17,5 @@ region_enabled = true
 region_rect = Rect2(17, 1, 13, 14)
 
 [node name="ZoomingCamera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.75, 0.75)
 script = ExtResource("3_exd8k")
