@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://d0k3qo7ys3tkc"]
+
+[ext_resource type="Texture2D" uid="uid://c65lsjbaq5nes" path="res://assets/main.png" id="1_igtq1"]
+[ext_resource type="Script" uid="uid://d3bunp0m4ssph" path="res://characters/player/bullet.gd" id="1_m3dh7"]
+
+[node name="Bullet" type="RigidBody2D"]
+script = ExtResource("1_m3dh7")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals"]
+texture = ExtResource("1_igtq1")
+region_enabled = true
+region_rect = Rect2(37, 5, 7, 7)
