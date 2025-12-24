@@ -10,8 +10,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		RunState.start_run()
 		SpawnDirector.reset()
 		StatsDirector.reset()
-	if event.is_action_pressed("debug_e"):
-		debug()
+
 	if event.is_action_pressed("debug_a"):
 		accept_pact(pending_pact)
 		
