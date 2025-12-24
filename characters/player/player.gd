@@ -5,10 +5,12 @@ const BULLET_SCENE := preload("res://characters/player/bullet.tscn")
 
 @export var stats : CharacterStats
 
+var cooldown := 0.0
+
 func _ready() -> void:
 	Globals.player = self
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	# Movement
 	var direction := Input.get_vector("left", "right", "up", "down")
 	var speed := StatsDirector.get_move_speed(
@@ -19,7 +21,8 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 	# Shooting
-	if Input.is_action_just_pressed("shoot"):
+	cooldown -= delta
+	if Input.is_action_pressed("shoot") and cooldown < 0:
 		_shoot()
 
 func _shoot():
@@ -29,6 +32,7 @@ func _shoot():
 	bullet.base_damage = stats.base_damage
 	bullet._launch(position, target)
 	get_tree().current_scene.add_child.call_deferred(bullet)
+	cooldown = StatsDirector.get_attack_cooldown(StatsDirector.Characters.PLAYER, stats.base_cooldown)
 
 func take_damage(damage: float):
 	var final_damage := StatsDirector.get_damage_taken(
