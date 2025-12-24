@@ -6,7 +6,7 @@ extends Resource
 # Example: "+{value}% damage"
 
 @export var effect_type : Effect.EffectType
-@export var duration_type : Effect.DurationType
+#@export var duration_type : Effect.DurationType
 
 @export var is_multiplier := true
 

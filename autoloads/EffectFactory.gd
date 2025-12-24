@@ -1,11 +1,21 @@
 #class_name EffectFactory
 extends Node
 
+const TEMPORARY_CHANCE := 0.25
+
 func roll_percentage(is_temporary: bool) -> float:
-	# 0.05 → 1.0
-	var bias := 0.6 if is_temporary else 1.2
+	# 5% → 100%
+	var bias := 0.5 if is_temporary else 2.0
 	var roll := pow(randf(), bias)
 	return lerp(0.05, 1.0, roll)
+
+
+func _roll_duration_type() -> Effect.DurationType:
+	return (
+		Effect.DurationType.TEMPORARY
+		if randf() < TEMPORARY_CHANCE
+		else Effect.DurationType.PERMANENT
+	)
 
 
 func _is_definition_valid(def: EffectDefinition) -> bool:
@@ -37,22 +47,21 @@ func roll_effect(
 
 
 func _instantiate_effect(def: EffectDefinition) -> Effect:
-	var is_temp := def.duration_type == Effect.DurationType.TEMPORARY
+	var is_temp := _roll_duration_type()
 	var value := roll_percentage(is_temp)
 
 	if def.is_multiplier:
-		return _make_multiplier_effect(def, value)
+		return _make_multiplier_effect(def, value, is_temp)
 	else:
-		return _make_spawn_effect(def, value)
+		return _make_spawn_effect(def, value, is_temp)
 
 
-func _make_multiplier_effect(def: EffectDefinition, value: float) -> MultiplierEffect:
-	var is_temp := def.duration_type == Effect.DurationType.TEMPORARY
+func _make_multiplier_effect(def: EffectDefinition, value: float, is_temp: bool) -> MultiplierEffect:
 	var effect := MultiplierEffect.new()
 
 	effect.name = def.name
 	effect.effect_type = def.effect_type
-	effect.duration_type = def.duration_type
+	effect.duration_type = Effect.DurationType.TEMPORARY if is_temp else Effect.DurationType.PERMANENT
 	effect.duration = randf_range(10.0, 30.0) if is_temp else 0.0
 
 	effect.character = def.target
@@ -73,18 +82,14 @@ func _make_multiplier_effect(def: EffectDefinition, value: float) -> MultiplierE
 
 	return effect
 
-func _make_spawn_effect(def: EffectDefinition, value: float) -> SpawnEffect:
+func _make_spawn_effect(def: EffectDefinition, value: float, is_temp) -> SpawnEffect:
 	var effect := SpawnEffect.new()
 
 	effect.name = def.name
 	effect.effect_type = def.effect_type
-	effect.duration_type = def.duration_type
+	effect.duration_type = Effect.DurationType.TEMPORARY if is_temp else Effect.DurationType.PERMANENT
 
-	# Duration handling
-	if def.duration_type == Effect.DurationType.TEMPORARY:
-		effect.duration = randf_range(10.0, 30.0)
-	else:
-		effect.duration = 0.0
+	effect.duration = randf_range(10.0, 30.0) if is_temp else 0.0
 
 	effect.character = def.target
 	effect.field = def.spawn_field
