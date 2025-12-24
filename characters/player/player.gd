@@ -36,7 +36,6 @@ func take_damage(damage: float):
 		damage
 	)
 	stats.current_health -= final_damage
-	print(self, " took %d dmg. HP LEFT: %d" % [final_damage, stats.current_health])
 	if stats.current_health < 1:
 		die()
 

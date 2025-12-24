@@ -26,7 +26,6 @@ func _physics_process(delta: float) -> void:
 
 func take_damage(damage: float):
 	stats.current_health -= damage
-	print(self, " took %d dmg. HP LEFT: %d" % [damage, stats.current_health])
 	if stats.current_health < 1:
 		die()
 
