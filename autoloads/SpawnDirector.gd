@@ -12,7 +12,7 @@ func reset():
 	spawn_data = {
 		StatsDirector.Characters.LOST_SOUL: {
 			"enabled": true,
-			"base_interval": 2.0,
+			"base_interval": 1.0,
 			"count": 1,
 		},
 		StatsDirector.Characters.HELL_HOUND: {

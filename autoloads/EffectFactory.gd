@@ -58,15 +58,15 @@ func _make_multiplier_effect(def: EffectDefinition, value: float) -> MultiplierE
 	effect.character = def.target
 	effect.key = def.multiplier_key
 
-	var signed_value := value
-
 	# Bad effects invert for player buffs / enemy nerfs
-	if def.effect_type == Effect.EffectType.BAD:
-		signed_value = 1.0 - value
-	else:
-		signed_value = 1.0 + value
+	var is_player := def.target == StatsDirector.Characters.PLAYER
+	var should_increase := (
+		def.effect_type == Effect.EffectType.GOOD and is_player
+	) or (
+		def.effect_type == Effect.EffectType.BAD and not is_player
+	)
 
-	effect.multiplier = signed_value
+	effect.multiplier = 1.0 + (value if should_increase else -value)
 
 	effect.description = def.description_template \
 		.replace("{value}", str(int(value * 100)))
