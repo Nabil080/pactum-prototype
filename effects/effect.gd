@@ -44,3 +44,25 @@ func tick(delta: float):
 
 func remove():
 	pass # implemented by subclasses
+
+
+func print_self():
+	var effect : Effect = self
+	var type_name = Effect.EffectType.keys()[effect.effect_type]
+	var duration_name = Effect.DurationType.keys()[effect.duration_type]
+
+	print(
+		"- ",
+		effect.name,
+		" | ",
+		type_name,
+		" | ",
+		duration_name,
+		(
+			 " (" + str(int(effect.duration)) + "s)"
+			if effect.duration_type == Effect.DurationType.TEMPORARY else
+			 ""
+		)
+	)
+
+	print("    ", effect.description)
