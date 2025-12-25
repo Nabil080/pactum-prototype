@@ -32,5 +32,5 @@ func take_damage(damage: float):
 		die()
 
 func die():
-	print(self, " is dying.")
+	RunState.enemy_killed += 1
 	queue_free()

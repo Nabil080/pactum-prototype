@@ -6,7 +6,9 @@ const PACT_SCENE := preload("res://UI/pacts/pact_choice.tscn")
 const PACT_CD := 5.0
 var time_before_pact := PACT_CD
 
-var time_survived := 0.0
+var time_survived := 0.0 : set = _time_setter
+var enemy_killed := 0 : set = _kills_setter
+var lives_left := 3 : set = _lives_setter
 var pacts_taken : Array = []
 var is_active := false
 
@@ -43,3 +45,19 @@ func add_pact(pact: Pact):
 	pacts_taken.append(pact)
 	EffectManager.add_effect(pact.good)
 	EffectManager.add_effect(pact.bad)
+
+signal _kills_changed(kills: int)
+signal _lives_changed(lives: int)
+signal _time_changed(time: float)
+
+func _kills_setter(value):
+	enemy_killed = value
+	_kills_changed.emit(value)
+
+func _lives_setter(value):
+	lives_left = value
+	_lives_changed.emit(value)
+	
+func _time_setter(value):
+	time_survived = value
+	_time_changed.emit(value)

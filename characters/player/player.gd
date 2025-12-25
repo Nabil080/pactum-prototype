@@ -7,6 +7,8 @@ const BULLET_SCENE := preload("res://characters/player/bullet.tscn")
 
 var cooldown := 0.0
 
+signal health_changed(health: float)
+
 func _ready() -> void:
 	Globals.player = self
 
@@ -40,8 +42,9 @@ func take_damage(damage: float):
 		damage
 	)
 	stats.current_health -= final_damage
+	health_changed.emit(stats.current_health)
 	if stats.current_health < 1:
 		die()
 
 func die():
-	print(self, " is dying.")
+	RunState.lives_left -= 1
