@@ -16,10 +16,10 @@ func roll_pacts():
 	pacts.right.print_self()
 
 func show_pacts():
-	$PactCard.pact = pacts.left
-	$PactCard.update_pact()
-	$PactCard2.pact = pacts.right
-	$PactCard2.update_pact()
+	$Panel/PactCard.pact = pacts.left
+	$Panel/PactCard.update_pact()
+	$Panel/PactCard2.pact = pacts.right
+	$Panel/PactCard2.update_pact()
 
 
 func _on_pact_card_clicked(pact: Pact) -> void:

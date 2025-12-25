@@ -7,17 +7,26 @@
 process_mode = 3
 script = ExtResource("1_630fp")
 
-[node name="PactCard" parent="." instance=ExtResource("1_kub46")]
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PactCard" parent="Panel" instance=ExtResource("1_kub46")]
+layout_mode = 0
 offset_left = 68.0
 offset_top = 40.0
 offset_right = 133.0
 offset_bottom = 124.0
 
-[node name="PactCard2" parent="." instance=ExtResource("1_kub46")]
+[node name="PactCard2" parent="Panel" instance=ExtResource("1_kub46")]
+layout_mode = 0
 offset_left = 188.0
 offset_top = 41.0
 offset_right = 253.0
 offset_bottom = 125.0
 
-[connection signal="clicked" from="PactCard" to="." method="_on_pact_card_clicked"]
-[connection signal="clicked" from="PactCard2" to="." method="_on_pact_card_clicked"]
+[connection signal="clicked" from="Panel/PactCard" to="." method="_on_pact_card_clicked"]
+[connection signal="clicked" from="Panel/PactCard2" to="." method="_on_pact_card_clicked"]
