@@ -134,11 +134,11 @@ func _make_spawn_effect(def: EffectDefinition, value: float, is_temp) -> SpawnEf
 	return effect
 
 
-func roll_pact(definitions: Array[EffectDefinition]) -> Dictionary:
-	return {
-		"good": roll_effect(definitions, Effect.EffectType.GOOD),
-		"bad": roll_effect(definitions, Effect.EffectType.BAD)
-	}
+func roll_pact(definitions: Array[EffectDefinition] = EffectDefinitions.definitions) -> Pact:
+	var pact = Pact.new()
+	pact.good = roll_effect(definitions, Effect.EffectType.GOOD)
+	pact.bad = roll_effect(definitions, Effect.EffectType.BAD)
+	return pact
 
 
 func make_custom_pact(good: Effect, bad: Effect) -> Dictionary:

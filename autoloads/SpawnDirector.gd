@@ -26,7 +26,6 @@ func reset():
 			"count": 1,
 		},
 	}
-	pretty_print()
 
 
 ##### PRINT UTILS

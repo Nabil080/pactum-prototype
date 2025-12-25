@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://cbrs0r7vd16rg"]
+
+[ext_resource type="Script" uid="uid://d2xmg8cqxfo3u" path="res://UI/pacts/pact_choice.gd" id="1_630fp"]
+[ext_resource type="PackedScene" uid="uid://bo3uyvepjdvxv" path="res://UI/pacts/pact_card.tscn" id="1_kub46"]
+
+[node name="PactChoice" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_630fp")
+
+[node name="PactCard" parent="." instance=ExtResource("1_kub46")]
+offset_left = 68.0
+offset_top = 40.0
+offset_right = 133.0
+offset_bottom = 124.0
+
+[node name="PactCard2" parent="." instance=ExtResource("1_kub46")]
+offset_left = 188.0
+offset_top = 41.0
+offset_right = 253.0
+offset_bottom = 125.0
+
+[connection signal="clicked" from="PactCard" to="." method="_on_pact_card_clicked"]
+[connection signal="clicked" from="PactCard2" to="." method="_on_pact_card_clicked"]

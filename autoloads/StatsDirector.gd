@@ -29,7 +29,6 @@ func reset():
 		Characters.HELL_HOUND: _default_enemy(),
 		Characters.DEMON: _default_enemy(),
 	}
-	pretty_print()
 
 func _default_player() -> Dictionary:
 	return {
