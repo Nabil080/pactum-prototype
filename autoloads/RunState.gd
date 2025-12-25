@@ -4,7 +4,7 @@ extends Node
 const PACT_SCENE := preload("res://UI/pacts/pact_choice.tscn")
 
 const PACT_CD := 5.0
-var time_before_pact := PACT_CD
+var time_before_pact := PACT_CD : set = _pact_time_setter
 
 var time_survived := 0.0 : set = _time_setter
 var enemy_killed := 0 : set = _kills_setter
@@ -61,3 +61,9 @@ func _lives_setter(value):
 func _time_setter(value):
 	time_survived = value
 	_time_changed.emit(value)
+
+signal _pact_time_changed(time: float)
+
+func _pact_time_setter(value):
+	time_before_pact = value
+	_pact_time_changed.emit(value)
