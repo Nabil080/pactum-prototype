@@ -34,8 +34,8 @@ func take_damage(damage: float):
 	if stats.current_health < 1:
 		die()
 	else:
-		# reverse velocity with a bit more speed
-		velocity = velocity.normalized() * -1 * (KNOCKBACK + stats.base_speed)
+		velocity *= -1 # Reverse the velocity
+		velocity += velocity.normalized() * KNOCKBACK # Add the knockback value
 
 func die():
 	RunState.enemy_killed += 1
