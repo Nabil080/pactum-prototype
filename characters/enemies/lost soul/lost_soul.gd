@@ -29,6 +29,7 @@ func _physics_process(delta: float) -> void:
 func take_damage(damage: float):
 	stats.current_health -= damage
 	DamageNumber.display_number(int(damage), $DamageNumberOrigin.global_position)
+	$AnimationPlayer.play("hitflash")
 	if stats.current_health < 1:
 		die()
 
