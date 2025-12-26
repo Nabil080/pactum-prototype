@@ -13,7 +13,7 @@ func _physics_process(delta: float) -> void:
 	)
 
 	var direction := position.direction_to(Globals.player.global_position)
-	velocity = direction * speed
+	velocity = velocity.move_toward(direction * speed, speed)
 
 	var collision := move_and_collide(velocity * delta)
 	cooldown -= delta
@@ -26,12 +26,16 @@ func _physics_process(delta: float) -> void:
 		collider.call("take_damage", damage)
 		cooldown = StatsDirector.get_attack_cooldown(StatsDirector.Characters.LOST_SOUL, stats.base_cooldown)
 
+const KNOCKBACK := 200.0
 func take_damage(damage: float):
 	stats.current_health -= damage
 	DamageNumber.display_number(int(damage), $DamageNumberOrigin.global_position)
 	$AnimationPlayer.play("hitflash")
 	if stats.current_health < 1:
 		die()
+	else:
+		# reverse velocity with a bit more speed
+		velocity = velocity.normalized() * -1 * (KNOCKBACK + stats.base_speed)
 
 func die():
 	RunState.enemy_killed += 1
