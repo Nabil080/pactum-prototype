@@ -24,6 +24,7 @@ StatsDirector="*res://autoloads/StatsDirector.gd"
 EffectManager="*res://autoloads/EffectManager.gd"
 EffectFactory="*res://autoloads/EffectFactory.gd"
 EffectDefinitions="*res://effects/definitions/EffectDefinitions.gd"
+DamageNumber="*res://autoloads/DamageNumber.gd"
 
 [display]
 

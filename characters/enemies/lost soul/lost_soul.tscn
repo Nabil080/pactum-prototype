@@ -24,3 +24,6 @@ region_rect = Rect2(0, 1, 14, 14)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_nliw0")
+
+[node name="DamageNumberOrigin" type="Marker2D" parent="."]
+position = Vector2(0, -7)
