@@ -43,7 +43,7 @@ func take_damage(damage: float):
 	)
 	stats.current_health -= final_damage
 	health_changed.emit(stats.current_health)
-	DamageNumber.display_number(int(final_damage), global_position, Color.YELLOW)
+	DamageNumber.display_number(int(final_damage), $DamageNumberOrigin.global_position, Color.YELLOW)
 	if stats.current_health < 1:
 		die()
 

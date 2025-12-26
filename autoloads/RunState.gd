@@ -3,7 +3,7 @@ extends Node
 
 const PACT_SCENE := preload("res://UI/pacts/pact_choice.tscn")
 
-const PACT_CD := 5.0
+const PACT_CD := 15.0
 var time_before_pact := PACT_CD : set = _pact_time_setter
 
 var time_survived := 0.0 : set = _time_setter
