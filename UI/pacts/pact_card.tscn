@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://bo3uyvepjdvxv"]
 
-[ext_resource type="Script" uid="uid://bu3c0ji12nvai" path="res://UI/pacts/pact_card.gd" id="1_iijmt"]
+[ext_resource type="Script" uid="uid://bu3c0ji12nvai" path="res://ui/pacts/pact_card.gd" id="1_iijmt"]
 [ext_resource type="Script" uid="uid://c1h4rn45a5srb" path="res://effects/multiplier_effect.gd" id="2_pjkpk"]
 [ext_resource type="Script" uid="uid://cd285keuhuk0u" path="res://effects/pact.gd" id="3_58jnj"]
 
@@ -8,13 +8,13 @@
 script = ExtResource("2_pjkpk")
 character = 2
 name = "Pact Name"
-description = "Pact description cool super"
+description = ""
 metadata/_custom_type_script = "uid://c1h4rn45a5srb"
 
 [sub_resource type="Resource" id="Resource_opehb"]
 script = ExtResource("2_pjkpk")
 name = "Pact Name"
-description = "Pact description"
+description = ""
 metadata/_custom_type_script = "uid://c1h4rn45a5srb"
 
 [sub_resource type="Resource" id="Resource_urmpb"]

@@ -1,8 +1,7 @@
-#class_name StatsDirector
 extends Node
 
-# Never use base stats directly.
-# Always go through StatsDirector.
+# Every stat goes through here so pacts can change it.
+# Never read the base stats of a character directly.
 
 enum Characters { PLAYER, LOST_SOUL, HELL_HOUND, DEMON }
 enum MultiplierKeys {
@@ -11,24 +10,24 @@ enum MultiplierKeys {
 	MOVE_SPEED,
 	ATTACK_SPEED,
 	MAX_HEALTH,
-	SPAWN_RATE
+	SPAWN_RATE,
 }
 
 var multipliers := {}
+
 
 func _ready() -> void:
 	reset()
 
 
-###### BASE MULTIPLIERS
-
-func reset():
+func reset() -> void:
 	multipliers = {
 		Characters.PLAYER: _default_player(),
 		Characters.LOST_SOUL: _default_enemy(),
 		Characters.HELL_HOUND: _default_enemy(),
 		Characters.DEMON: _default_enemy(),
 	}
+
 
 func _default_player() -> Dictionary:
 	return {
@@ -38,6 +37,7 @@ func _default_player() -> Dictionary:
 		MultiplierKeys.ATTACK_SPEED: 1.0,
 		MultiplierKeys.MAX_HEALTH: 1.0,
 	}
+
 
 func _default_enemy() -> Dictionary:
 	return {
@@ -49,40 +49,17 @@ func _default_enemy() -> Dictionary:
 	}
 
 
-##### CALCUL METHODS
-
 func get_move_speed(character: Characters, base_speed: float) -> float:
 	return base_speed * multipliers[character][MultiplierKeys.MOVE_SPEED]
+
 
 func get_damage_dealt(character: Characters, base_damage: float) -> float:
 	return base_damage * multipliers[character][MultiplierKeys.DAMAGE_DEALT]
 
+
 func get_damage_taken(target: Characters, incoming_damage: float) -> float:
 	return incoming_damage * multipliers[target][MultiplierKeys.DAMAGE_TAKEN]
 
+
 func get_attack_cooldown(character: Characters, base_cooldown: float) -> float:
 	return base_cooldown / multipliers[character][MultiplierKeys.ATTACK_SPEED]
-
-
-
-###### PRINT UTILS
-
-func pretty_print():
-	print("\n===== StatsDirector =====")
-
-	var character_names := Characters.keys()
-	var multiplier_names := MultiplierKeys.keys()
-
-	for character in multipliers.keys():
-		print("\n", character_names[character], ":")
-
-		var table : Dictionary = multipliers[character]
-		for key in table.keys():
-			print(
-				"  ",
-				multiplier_names[key],
-				": ",
-				table[key]
-			)
-
-	print("\n=========================\n")

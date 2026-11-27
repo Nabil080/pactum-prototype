@@ -1,25 +1,16 @@
 class_name PactChoice
 extends CanvasLayer
 
-var pacts := {"left": Pact, "right": Pact}
+# The run is paused while this screen is open, until a card is clicked.
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	roll_pacts()
-	show_pacts()
+	_show_pact($Panel/PactCard, EffectFactory.roll_pact())
+	_show_pact($Panel/PactCard2, EffectFactory.roll_pact())
 
 
-func roll_pacts():
-	pacts.left = EffectFactory.roll_pact() as Pact
-	pacts.right = EffectFactory.roll_pact() as Pact
-	pacts.left.print_self()
-	pacts.right.print_self()
-
-func show_pacts():
-	$Panel/PactCard.pact = pacts.left
-	$Panel/PactCard.update_pact()
-	$Panel/PactCard2.pact = pacts.right
-	$Panel/PactCard2.update_pact()
+func _show_pact(card: PactCard, pact: Pact) -> void:
+	card.pact = pact
+	card.update_pact()
 
 
 func _on_pact_card_clicked(pact: Pact) -> void:

@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://cbrs0r7vd16rg"]
 
-[ext_resource type="Script" uid="uid://d2xmg8cqxfo3u" path="res://UI/pacts/pact_choice.gd" id="1_630fp"]
-[ext_resource type="PackedScene" uid="uid://bo3uyvepjdvxv" path="res://UI/pacts/pact_card.tscn" id="1_kub46"]
+[ext_resource type="Script" uid="uid://d2xmg8cqxfo3u" path="res://ui/pacts/pact_choice.gd" id="1_630fp"]
+[ext_resource type="PackedScene" uid="uid://bo3uyvepjdvxv" path="res://ui/pacts/pact_card.tscn" id="1_kub46"]
 
 [node name="PactChoice" type="CanvasLayer"]
 process_mode = 3

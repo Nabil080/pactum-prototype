@@ -1,7 +1,7 @@
 [gd_scene load_steps=10 format=3 uid="uid://c85oj07xudcsv"]
 
 [ext_resource type="Texture2D" uid="uid://c65lsjbaq5nes" path="res://assets/main.png" id="1_o0fsi"]
-[ext_resource type="Script" uid="uid://bmo3xx024st4p" path="res://characters/enemies/lost soul/lost_soul.gd" id="1_wvspq"]
+[ext_resource type="Script" uid="uid://bmo3xx024st4p" path="res://characters/enemies/lost_soul/lost_soul.gd" id="1_wvspq"]
 [ext_resource type="Resource" uid="uid://b24e8kqwjqssp" path="res://characters/enemies/enemy_baseline.tres" id="2_nliw0"]
 [ext_resource type="Shader" uid="uid://cbgd7lwul7mc4" path="res://shaders/hitflash.gdshader" id="3_gwdxj"]
 
