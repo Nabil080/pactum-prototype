@@ -1,4 +1,4 @@
-# Pactum
+# Pactum (prototype)
 
 A small top-down survival shooter I prototyped in Godot over a few days, to try one idea: every 15 seconds
 the game stops and offers you two pacts. Each pact has a good side and a bad side, and you have to take one.
